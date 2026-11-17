@@ -45,13 +45,15 @@ public class MenhirInteractable : MonoBehaviour
 
         if (!pontActive)
         {
-            pontActive = true;
 
             if (pontRunique != null)
                 pontRunique.SetActive(true);
 
             if (murMagique != null)
                 murMagique.SetActive(false);
+
+            pontActive = true;
+
 
             GameManagerUI.Instance.MettreAJourObjectif(prochainObjectif);
         }

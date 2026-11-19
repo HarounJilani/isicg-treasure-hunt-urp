@@ -7,10 +7,12 @@ public class GoblinCourage : MonoBehaviour
     [Header("Paramètres GDD")]
     public float courage = 100f;
     public float rayonPatrouille = 4f;
+    public float distanceDetection = 6f;
     public Transform pointDeFuite; 
 
     private NavMeshAgent agent;
     private Animator animator;
+    private Transform joueur;
     private Vector3 pointDepart;
     
     private bool enFuite = false;
@@ -22,6 +24,9 @@ public class GoblinCourage : MonoBehaviour
         animator = GetComponent<Animator>();
         pointDepart = transform.position;
 
+        GameObject objJoueur = GameObject.FindGameObjectWithTag("Player");
+        if (objJoueur != null) joueur = objJoueur.transform;
+
         AllerVersNouveauPointPatrouille();
     }
 
@@ -29,16 +34,26 @@ public class GoblinCourage : MonoBehaviour
     {
         if (enFuite)
         {
-            if (pointDeFuite != null && Vector3.Distance(transform.position, pointDeFuite.position) <= 2.5f)
+            if (pointDeFuite != null)
             {
-                gameObject.SetActive(false);
+                Vector3 posGobelin = new Vector3(transform.position.x, 0f, transform.position.z);
+                Vector3 posFuite = new Vector3(pointDeFuite.position.x, 0f, pointDeFuite.position.z);
+
+                if (Vector3.Distance(posGobelin, posFuite) <= 3.5f)
+                {
+                    gameObject.SetActive(false);
+                }
             }
             return;
         }
 
         if (enPauseCoup) return;
 
-        if (!agent.pathPending && agent.remainingDistance < 0.5f)
+        if (joueur != null && Vector3.Distance(transform.position, joueur.position) <= distanceDetection)
+        {
+            agent.SetDestination(joueur.position);
+        }
+        else if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
             AllerVersNouveauPointPatrouille();
         }
@@ -96,7 +111,11 @@ public class GoblinCourage : MonoBehaviour
         yield return new WaitForSeconds(1.2f); 
         
         enPauseCoup = false;
-        AllerVersNouveauPointPatrouille();
+
+        if (!enFuite)
+        {
+            AllerVersNouveauPointPatrouille();
+        }
     }
 
     // NOUVELLE COROUTINE : Calcule le glissement continu
@@ -127,6 +146,9 @@ public class GoblinCourage : MonoBehaviour
     {
         if (enFuite) return;
         enFuite = true;
+        enPauseCoup = false;
+
+        StopAllCoroutines();
 
         if (animator != null) 
         {
@@ -137,7 +159,7 @@ public class GoblinCourage : MonoBehaviour
         agent.speed = 5.5f; 
         agent.stoppingDistance = 0f; 
 
-        if (pointDeFuite != null)
+        if (pointDeFuite != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             agent.SetDestination(pointDeFuite.position);
         }

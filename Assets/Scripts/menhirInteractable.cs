@@ -14,7 +14,7 @@ public class MenhirInteractable : MonoBehaviour
         "Les eaux de cette rivière sont glacées et maudites : nul ne peut les traverser à la nage.\n\n" +
         "[Indice de la forêt] : La rune s'éveille au contact de votre sang elfique. La barrière se dissipe et un pont émerge sur les flots.";
 
-    public string prochainObjectif = "Objectif : Traversez le pont runique et explorez l'autre rive.";
+    public string prochainObjectif = "Objectif : traversez le pont runique et explorez l'autre rive.";
 
     private bool joueurProche = false;
     private bool pontActive = false;
@@ -45,7 +45,6 @@ public class MenhirInteractable : MonoBehaviour
 
         if (!pontActive)
         {
-
             if (pontRunique != null)
                 pontRunique.SetActive(true);
 
@@ -53,7 +52,6 @@ public class MenhirInteractable : MonoBehaviour
                 murMagique.SetActive(false);
 
             pontActive = true;
-
 
             GameManagerUI.Instance.MettreAJourObjectif(prochainObjectif);
         }

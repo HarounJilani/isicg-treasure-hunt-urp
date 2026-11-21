@@ -27,6 +27,13 @@ public class InteractionCoffre : MonoBehaviour
     [TextArea(3, 5)]
     public string contenuDeLIndice = "Cherche la clairière où veillent les trois gardiens de pierre.";
 
+    [Header("Objectif HUD")]
+    public TextMeshProUGUI texteObjectifHUD;
+    public string nouvelObjectif = "Objectif : Explorer la clairière des gardiens";
+
+    [Header("Progression")]
+    public EnigmeStatuesManager enigmeStatuesManager;
+
     private Animator animator;
     private Transform joueur;
     private bool estOuvert = false;
@@ -53,6 +60,8 @@ public class InteractionCoffre : MonoBehaviour
             {
                 panelIndice.SetActive(false);
                 panneauAffiche = false;
+                if (texteObjectifHUD != null) texteObjectifHUD.text = nouvelObjectif;
+                if (enigmeStatuesManager != null) enigmeStatuesManager.enigmeDebloquee = true;
             }
             return;
         }

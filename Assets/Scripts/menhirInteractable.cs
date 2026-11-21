@@ -9,6 +9,10 @@ public class MenhirInteractable : MonoBehaviour
     public GameObject pontRunique;
     public GameObject murMagique;
 
+    [Header("Audio")]
+    public AudioSource sourceAudio;
+    public AudioClip sonActivationPont;
+
     [TextArea(3, 6)]
     public string messageObstacle =
         "Les eaux de cette rivière sont glacées et maudites : nul ne peut les traverser à la nage.\n\n" +
@@ -50,6 +54,9 @@ public class MenhirInteractable : MonoBehaviour
 
             if (murMagique != null)
                 murMagique.SetActive(false);
+
+            if (sourceAudio != null && sonActivationPont != null)
+                sourceAudio.PlayOneShot(sonActivationPont);
 
             pontActive = true;
 

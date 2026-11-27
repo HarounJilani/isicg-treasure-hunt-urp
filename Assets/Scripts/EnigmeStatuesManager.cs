@@ -16,9 +16,9 @@ public class EnigmeStatuesManager : MonoBehaviour
     public float angleOuverture = 90f;
     public float vitesseOuverture = 2f;
 
-    [Header("HUD & Audio (Optionnel)")]
+    [Header("HUD & Audio")]
     public TextMeshProUGUI texteObjectifHUD;
-    public string nouvelObjectifApresResolution = "Objectif : franchir la porte ouverte";
+    public string nouvelObjectifApresResolution = "Objectif : franchir la porte ouverte et traverser le lac";
     public AudioSource sourceAudio;
     public AudioClip sonActivation;
     public AudioClip sonErreur;

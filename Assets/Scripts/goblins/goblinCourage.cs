@@ -4,19 +4,28 @@ using System.Collections;
 
 public class GoblinCourage : MonoBehaviour
 {
-    [Header("Paramètres GDD")]
+    [Header("Paramètres")]
     public float courage = 100f;
     public float rayonPatrouille = 4f;
     public float distanceDetection = 6f;
-    public Transform pointDeFuite; 
+    public float vitesseFuite = 5.5f;
+    public Transform pointDeFuite;
+    public InteractionCoffre coffreADeverrouiller;
+
+    [Header("Attaque")]
+    public float degatsAttaque = 15f;
+    public float distanceAttaque = 1.8f;
+    public float delaiEntreAttaques = 1.5f;
 
     private NavMeshAgent agent;
     private Animator animator;
     private Transform joueur;
+    private SanteJoueur santeJoueur;
     private Vector3 pointDepart;
-    
+
     private bool enFuite = false;
-    private bool enPauseCoup = false; 
+    private bool enPauseCoup = false;
+    private float tempsProchaineAttaque = 0f;
 
     private void Start()
     {
@@ -25,7 +34,11 @@ public class GoblinCourage : MonoBehaviour
         pointDepart = transform.position;
 
         GameObject objJoueur = GameObject.FindGameObjectWithTag("Player");
-        if (objJoueur != null) joueur = objJoueur.transform;
+        if (objJoueur != null)
+        {
+            joueur = objJoueur.transform;
+            santeJoueur = objJoueur.GetComponent<SanteJoueur>();
+        }
 
         AllerVersNouveauPointPatrouille();
     }
@@ -49,9 +62,28 @@ public class GoblinCourage : MonoBehaviour
 
         if (enPauseCoup) return;
 
-        if (joueur != null && Vector3.Distance(transform.position, joueur.position) <= distanceDetection)
+        if (joueur != null)
         {
-            agent.SetDestination(joueur.position);
+            float distanceJoueur = Vector3.Distance(transform.position, joueur.position);
+            if (distanceJoueur <= distanceDetection)
+            {
+                agent.SetDestination(joueur.position);
+
+                if (distanceJoueur <= distanceAttaque && Time.time >= tempsProchaineAttaque)
+                {
+                    if (santeJoueur != null)
+                    {
+                        santeJoueur.SubirDegats(degatsAttaque);
+                    }
+                    if (animator != null) animator.SetTrigger("Attaque");
+
+                    tempsProchaineAttaque = Time.time + delaiEntreAttaques;
+                }
+            }
+            else if (!agent.pathPending && agent.remainingDistance < 0.5f)
+            {
+                AllerVersNouveauPointPatrouille();
+            }
         }
         else if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
@@ -81,7 +113,7 @@ public class GoblinCourage : MonoBehaviour
         if (enFuite) return;
 
         courage -= baisseCourage;
-        
+
         if (animator != null) animator.SetTrigger("PeurOuCoup");
 
         if (courage <= 0)
@@ -90,7 +122,6 @@ public class GoblinCourage : MonoBehaviour
         }
         else
         {
-            // On lance la séquence de pause qui gère l'animation, ET la physique de recul
             StartCoroutine(PauseSuiteAuCoup(directionRecul));
         }
     }
@@ -98,18 +129,16 @@ public class GoblinCourage : MonoBehaviour
     private IEnumerator PauseSuiteAuCoup(Vector3 recul)
     {
         enPauseCoup = true;
-        
+
         if (agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
-            agent.ResetPath(); 
+            agent.ResetPath();
         }
-        
-        // Déclenche le glissement physique (Coroutine parallèle)
-        StartCoroutine(AppliquerReculPhysique(recul, 12.5f)); 
 
-        // Met le gobelin en pause le temps de son animation d'étourdissement
-        yield return new WaitForSeconds(1.2f); 
-        
+        StartCoroutine(AppliquerReculPhysique(recul, 12.5f));
+
+        yield return new WaitForSeconds(1.2f);
+
         enPauseCoup = false;
 
         if (!enFuite)
@@ -118,10 +147,9 @@ public class GoblinCourage : MonoBehaviour
         }
     }
 
-    // NOUVELLE COROUTINE : Calcule le glissement continu
     private IEnumerator AppliquerReculPhysique(Vector3 directionDuCoup, float forceInitiale)
     {
-        float dureeRecul = 0.4f; 
+        float dureeRecul = 0.4f;
         float tempsEcoule = 0f;
 
         directionDuCoup.y = 0;
@@ -130,15 +158,15 @@ public class GoblinCourage : MonoBehaviour
         while (tempsEcoule < dureeRecul)
         {
             tempsEcoule += Time.deltaTime;
-            
+
             float forceActuelle = Mathf.Lerp(forceInitiale, 0f, tempsEcoule / dureeRecul);
-            
+
             if (agent.isActiveAndEnabled && agent.isOnNavMesh)
             {
                 agent.Move(directionDuCoup * forceActuelle * Time.deltaTime);
             }
 
-            yield return null; 
+            yield return null;
         }
     }
 
@@ -150,14 +178,25 @@ public class GoblinCourage : MonoBehaviour
 
         StopAllCoroutines();
 
-        if (animator != null) 
+        if (coffreADeverrouiller != null)
         {
-            animator.SetBool("Marche", false); 
+            coffreADeverrouiller.estVerrouille = false;
+
+            Animator animCoffre = coffreADeverrouiller.GetComponent<Animator>();
+            if (animCoffre != null)
+            {
+                animCoffre.SetBool("bounce", true);
+            }
+        }
+
+        if (animator != null)
+        {
+            animator.SetBool("Marche", false);
             animator.SetBool("Fuit", true);
         }
-        
-        agent.speed = 5.5f; 
-        agent.stoppingDistance = 0f; 
+
+        agent.speed = vitesseFuite;
+        agent.stoppingDistance = 0f;
 
         if (pointDeFuite != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {

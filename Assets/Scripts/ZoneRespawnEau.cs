@@ -5,6 +5,7 @@ public class ZoneRespawnEau : MonoBehaviour
 {
     [Header("Option 1 : téléportation")]
     public Transform pointDeRespawn;
+    public DegatsOcean scriptOcean; 
 
     public TextMeshProUGUI texteObjectifHUD;
     public string nouvelObjectif;
@@ -17,13 +18,15 @@ public class ZoneRespawnEau : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
+            if (scriptOcean != null) scriptOcean.desactiverDegats = true;
+
+            if (sourceAudio != null && sonEclaboussure != null)
+            {
+                sourceAudio.PlayOneShot(sonEclaboussure);
+            }
+
             if (pointDeRespawn != null)
             {
-                if (sourceAudio != null && sonEclaboussure != null)
-                {
-                    sourceAudio.PlayOneShot(sonEclaboussure);
-                }
-
                 CharacterController cc = other.GetComponent<CharacterController>();
                 if (cc != null) cc.enabled = false;
 
@@ -37,6 +40,14 @@ public class ZoneRespawnEau : MonoBehaviour
             {
                 texteObjectifHUD.text = nouvelObjectif;
             }
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player") && scriptOcean != null)
+        {
+            scriptOcean.desactiverDegats = false;
         }
     }
 }

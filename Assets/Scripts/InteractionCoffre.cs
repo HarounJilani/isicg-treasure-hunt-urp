@@ -7,6 +7,16 @@ using UnityEngine.InputSystem;
 
 public class InteractionCoffre : MonoBehaviour
 {
+    [Header("Validation d'obstacle")]
+    public Transform dernierRocherLac; // None pour la zone 2
+    public float rayonValidationRocher = 5f;
+    public float distanceDetectionZone = 15f;
+    public string objectifArriveeZone = ""; //"Objectif : Battre le grand gobelin pour accéder au coffre"
+    public string messageObstacleManquant = "Il faut finir l'obstacle du lac pour pouvoir l'ouvrir !";
+
+    private bool obstacleValide = false;
+    private bool objectifZoneAffiche = false;
+
     [Header("Paramètres d'interaction")]
     public float distanceInteraction = 3f;
     public float tempsPourOuvrir = 1.5f; // Temps de maintien nécessaire en secondes
@@ -33,10 +43,10 @@ public class InteractionCoffre : MonoBehaviour
 
     [Header("Progression")]
     public EnigmeStatuesManager enigmeStatuesManager;
-
+    public bool estOuvert = false;
     private Animator animator;
     private Transform joueur;
-    private bool estOuvert = false;
+    
     private bool panneauAffiche = false;
     private bool promptCoffreAffiche = false;
     private float progression = 0f;
@@ -54,6 +64,15 @@ public class InteractionCoffre : MonoBehaviour
 
     private void Update()
     {
+        // Validation du passage sur le dernier rocher du lac (Zone 3)
+        if (dernierRocherLac != null && !obstacleValide && joueur != null)
+        {
+            if (Vector3.Distance(joueur.position, dernierRocherLac.position) <= rayonValidationRocher)
+            {
+                obstacleValide = true;
+            }
+        }
+
         if (panneauAffiche)
         {
             if (ToucheFermeturePressee())
@@ -66,7 +85,7 @@ public class InteractionCoffre : MonoBehaviour
             return;
         }
 
-        if (estOuvert || estVerrouille || joueur == null)
+        if (estOuvert || joueur == null)
         {
             if (promptCoffreAffiche)
             {
@@ -76,11 +95,47 @@ public class InteractionCoffre : MonoBehaviour
             return;
         }
 
-        // Calcul de la distance euclidienne entre le joueur et le coffre
+        // on calcule de la distance euclidienne entre le joueur et le coffre
         float distance = Vector3.Distance(transform.position, joueur.position);
+
+        // mise à jour de l'objectif HUD à l'arrivée dans la zone tant que le coffre est gardé
+        if (estVerrouille && !objectifZoneAffiche && !string.IsNullOrEmpty(objectifArriveeZone))
+        {
+            if (distance <= distanceDetectionZone)
+            {
+                if (texteObjectifHUD != null) texteObjectifHUD.text = objectifArriveeZone;
+                objectifZoneAffiche = true;
+            }
+        }
+
+        // Blocage tant que le ou les gobelins gardent le coffre
+        if (estVerrouille)
+        {
+            if (promptCoffreAffiche)
+            {
+                if (panelInteraction != null) panelInteraction.SetActive(false);
+                promptCoffreAffiche = false;
+            }
+            return;
+        }
+
+        bool blocageObstacle = dernierRocherLac != null && !obstacleValide; // obstacle non validé !
 
         if (distance <= distanceInteraction)
         {
+            // Gobelin battu mais obstacle du lac non validé
+            if (blocageObstacle)
+            {
+                if (panelInteraction != null)
+                {
+                    if (texteInteractionUI != null) texteInteractionUI.text = messageObstacleManquant;
+                    panelInteraction.SetActive(true);
+                    promptCoffreAffiche = true;
+                }
+                return;
+            }
+
+            // Coffre prêt à être ouvert
             if (panelInteraction != null && !promptCoffreAffiche)
             {
                 if (texteInteractionUI != null) texteInteractionUI.text = "Maintenir [E] pour ouvrir le coffre";
@@ -90,7 +145,6 @@ public class InteractionCoffre : MonoBehaviour
 
             if (ToucheMaintenue())
             {
-                // Addition de la fraction de temps écoulée depuis la dernière frame
                 progression += Time.deltaTime / tempsPourOuvrir;
                 cercleChargement.fillAmount = progression;
 
@@ -101,7 +155,6 @@ public class InteractionCoffre : MonoBehaviour
             }
             else
             {
-                // Réinitialisation si le joueur relâche la touche avant la fin
                 progression = 0f;
                 cercleChargement.fillAmount = 0f;
             }
@@ -112,9 +165,9 @@ public class InteractionCoffre : MonoBehaviour
             {
                 if (panelInteraction != null) panelInteraction.SetActive(false);
                 promptCoffreAffiche = false;
+                progression = 0f;
+                if (cercleChargement != null) cercleChargement.fillAmount = 0f;
             }
-            progression = 0f;
-            cercleChargement.fillAmount = 0f;
         }
     }
 
@@ -143,7 +196,7 @@ public class InteractionCoffre : MonoBehaviour
         if (panelInteraction != null) panelInteraction.SetActive(false);
         promptCoffreAffiche = false;
 
-        if (animator != null) animator.SetTrigger("open"); // Déclenche l'animation fournie par l'asset
+        if (animator != null) animator.SetTrigger("open"); 
         if (sourceAudio != null && sonOuverture != null) sourceAudio.PlayOneShot(sonOuverture);
 
         if (panelIndice != null)

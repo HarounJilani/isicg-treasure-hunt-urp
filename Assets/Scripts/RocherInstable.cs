@@ -31,7 +31,7 @@ public class RocherInstable : MonoBehaviour
 
         if (sonCraquement != null)
         {
-            AudioSource.PlayClipAtPoint(sonCraquement, transform.position);
+            GetComponent<AudioSource>().PlayOneShot(sonCraquement, 2.5f);
         }
 
         float tempsEcoule = 0f;

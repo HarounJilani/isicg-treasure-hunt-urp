@@ -54,7 +54,6 @@ public class GoblinGroupeManager : MonoBehaviour
                 scriptCoffre.estVerrouille = false;
                 coffreTresor.GetComponent<Animator>().SetBool("bounce", true);
             }
-            Debug.Log("La zone est sécurisée ! Le coffre est maintenant accessible.");
         }
     }
 }

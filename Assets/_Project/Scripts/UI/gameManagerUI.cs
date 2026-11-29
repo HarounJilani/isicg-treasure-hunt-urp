@@ -32,6 +32,10 @@ public class GameManagerUI : MonoBehaviour
     public GameObject panelIndice;
     public TextMeshProUGUI textIndice;
 
+    [Header("Audio")]
+    public AudioSource sourceAudio;
+    public AudioClip sonVictoire;
+
     // États de l'interface et de la partie
     private bool menuAccueilOuvert = true;
     private bool carteOuverte = false;
@@ -54,6 +58,8 @@ public class GameManagerUI : MonoBehaviour
 
     private void Start()
     {
+        if (sourceAudio == null) sourceAudio = GetComponent<AudioSource>();
+        
         // État initial : seul le menu d'accueil est affiché
         if (panelAccueil) panelAccueil.SetActive(true);
         if (panelCarteIntro) panelCarteIntro.SetActive(false);
@@ -220,6 +226,11 @@ public class GameManagerUI : MonoBehaviour
     public void DeclencherVictoire()
     {
         if (partieTerminee) return;
+
+        if (sourceAudio != null && sonVictoire != null)
+        {
+            sourceAudio.PlayOneShot(sonVictoire);
+        }
 
         partieTerminee = true;
         Time.timeScale = 0f;

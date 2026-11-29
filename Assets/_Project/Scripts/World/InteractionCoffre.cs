@@ -10,12 +10,9 @@ public class InteractionCoffre : MonoBehaviour
     [Header("Validation d'obstacle")]
     public Transform[] rochersValidationLac; // vide pour la zone 2
     public float rayonValidationRocher = 5f;
-    public float distanceDetectionZone = 15f;
-    public string objectifArriveeZone = ""; //"Objectif : battre le grand gobelin pour accéder au coffre"
     public string messageObstacleManquant = "Il faut finir l'obstacle du lac pour pouvoir l'ouvrir !";
 
     private bool obstacleValide = false;
-    private bool objectifZoneAffiche = false;
 
     [Header("Paramètres d'interaction")]
     public float distanceInteraction = 3f;
@@ -36,7 +33,6 @@ public class InteractionCoffre : MonoBehaviour
     public string contenuDeLIndice = "Cherche la clairière où veillent les trois gardiens de pierre.";
 
     [Header("Objectif HUD")]
-    public TextMeshProUGUI texteObjectifHUD;
     public string nouvelObjectif = "Objectif : explorer la clairière des gardiens";
 
     [Header("Progression")]
@@ -96,16 +92,6 @@ public class InteractionCoffre : MonoBehaviour
 
         // on calcul de la distance euclidienne entre le joueur et le coffre
         float distance = Vector3.Distance(transform.position, joueur.position);
-
-        // on met à jour de l'objectif HUD à l'arrivée dans la zone tant que le coffre est gardé
-        if (estVerrouille && !objectifZoneAffiche && !string.IsNullOrEmpty(objectifArriveeZone))
-        {
-            if (distance <= distanceDetectionZone)
-            {
-                if (texteObjectifHUD != null) texteObjectifHUD.text = objectifArriveeZone;
-                objectifZoneAffiche = true;
-            }
-        }
 
         // blocage tant que le ou les gobelins gardent le coffre
         if (estVerrouille)

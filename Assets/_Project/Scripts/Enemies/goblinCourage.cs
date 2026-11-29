@@ -17,6 +17,10 @@ public class GoblinCourage : MonoBehaviour
     public float distanceAttaque = 1.8f;
     public float delaiEntreAttaques = 1.5f;
 
+    [Header("Audio")]
+    public AudioSource sourceAudio;
+    public AudioClip sonAttaque;
+
     private NavMeshAgent agent;
     private Animator animator;
     private Transform joueur;
@@ -32,6 +36,7 @@ public class GoblinCourage : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponent<Animator>();
         pointDepart = transform.position;
+        if (sourceAudio == null) sourceAudio = GetComponent<AudioSource>();
 
         GameObject objJoueur = GameObject.FindGameObjectWithTag("Player");
         if (objJoueur != null)
@@ -76,6 +81,7 @@ public class GoblinCourage : MonoBehaviour
                         santeJoueur.SubirDegats(degatsAttaque);
                     }
                     if (animator != null) animator.SetTrigger("Attaque");
+                    if (sourceAudio != null && sonAttaque != null) sourceAudio.PlayOneShot(sonAttaque);
 
                     tempsProchaineAttaque = Time.time + delaiEntreAttaques;
                 }

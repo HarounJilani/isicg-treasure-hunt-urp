@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -8,23 +9,42 @@ public class GameManagerUI : MonoBehaviour
 {
     public static GameManagerUI Instance { get; private set; }
 
-    [Header("Panneaux UI")]
+    [Header("Joueur & Caméra")]
+    public MonoBehaviour scriptControleurJoueur; // Glisse ThirdPersonController ici
+    [Header("Boucle de Jeu")]
+    public GameObject panelAccueil;
+    public GameObject panelPause;
+    public GameObject panelVictoire;
+    public GameObject hudJeu; // Conteneur de la barre de vie, objectifs et chrono
+    public GameObject panelControles;
+
+    [Header("Chronomètre & Difficulté")]
+    public TextMeshProUGUI textChronoHUD;
+    public TextMeshProUGUI textTempsFinal;
+    public TextMeshProUGUI textDifficulteActuelle;
+
+    [Header("Panneaux Narratifs (Existants)")]
     public GameObject panelCarteIntro;
-    public TextMeshProUGUI textCarteIntro; // Nouveau champ pour écrire le texte d'intro
-    
+    public TextMeshProUGUI textCarteIntro;
     public TextMeshProUGUI textObjectif;
-    
     public GameObject panelPrompt;
     public TextMeshProUGUI textPrompt;
-    
     public GameObject panelIndice;
     public TextMeshProUGUI textIndice;
 
-    private bool carteOuverte = true;
+    // États de l'interface et de la partie
+    private bool menuAccueilOuvert = true;
+    private bool carteOuverte = false;
     private bool indiceOuvert = false;
-    
-    // Verrou pour empêcher la fermeture à la frame exacte de l'ouverture
-    private bool vientDEtreOuvert = false; 
+    private bool estEnPause = false;
+    private bool partieTerminee = false;
+    private bool vientDEtreOuvert = false;
+
+    // Données de partie
+    private float tempsEcoule = 0f;
+    private float multiplicateurDegats = 1f; // 0.6 = Facile, 1.0 = Normal, 1.5 = Difficile
+
+    [HideInInspector] public bool estLettreFinale = false;
 
     private void Awake()
     {
@@ -34,42 +54,74 @@ public class GameManagerUI : MonoBehaviour
 
     private void Start()
     {
-        if (panelCarteIntro) panelCarteIntro.SetActive(true);
+        // État initial : seul le menu d'accueil est affiché
+        if (panelAccueil) panelAccueil.SetActive(true);
+        if (panelCarteIntro) panelCarteIntro.SetActive(false);
+        if (panelPause) panelPause.SetActive(false);
+        if (panelVictoire) panelVictoire.SetActive(false);
         if (panelPrompt) panelPrompt.SetActive(false);
         if (panelIndice) panelIndice.SetActive(false);
+        if (hudJeu) hudJeu.SetActive(false);
 
-        // 1. Écriture et formatage automatiques du texte d'intro (plus propre pour le joueur)
         if (textCarteIntro)
         {
-            textCarteIntro.text = 
+            textCarteIntro.text =
                 "<b><size=32>CARTE DE L'ARRIÈRE-GRAND-PÈRE</size></b>\n\n" +
                 "« Ceux qui cherchent les gemmes devront suivre les indices que la forêt leur donnera. »\n\n" +
-                "<color=#FFD700><size=22>[Appuyez sur E ou Échap pour commencer]</size></color>";
+                "<color=#FFD700><size=22>[Appuyez sur Échap pour commencer]</size></color>";
         }
 
         MettreAJourObjectif("Objectif : suivez le sentier à travers la forêt.");
-        Time.timeScale = 0f; // Pause du jeu
+        ChoisirDifficulteNormal();
+
+        Time.timeScale = 0f;
+        AfficherCurseur(true);
     }
 
     private void Update()
     {
-        // 2. Si le panneau vient de s'ouvrir, on bloque la fermeture sur cette frame
         if (vientDEtreOuvert)
         {
             vientDEtreOuvert = false;
-            return; 
+            return;
         }
 
-        if (carteOuverte && EstToucheActionPressee())
+        // 1 : Gestion des panneaux narratifs (prioritaires sur la pause)
+        if (carteOuverte && EstToucheEchapPressee())
         {
             FermerCarteIntro();
+            return;
         }
-        
-        else if (indiceOuvert && EstToucheActionPressee())
+
+        if (indiceOuvert && EstToucheEchapPressee())
         {
             FermerPanneauIndice();
+            return;
+        }
+
+        if (panelControles != null && panelControles.activeSelf && EstToucheEchapPressee())
+        {
+            panelControles.SetActive(false);
+            return;
+        }
+        
+        // 2 : Gestion de la pause 
+        bool victoireAffichee = panelVictoire != null && panelVictoire.activeSelf;
+        if (!menuAccueilOuvert && !victoireAffichee && EstToucheEchapPressee())
+        {
+            if (estEnPause) ReprendrePartie();
+            else MettreEnPause();
+        }
+
+        // 3 : Mise à jour du chronomètre (uniquement quand le jeu tourne)
+        if (!EstEnLectureUI() && !partieTerminee)
+        {
+            tempsEcoule += Time.deltaTime;
+            if (textChronoHUD) textChronoHUD.text = FormaterTemps(tempsEcoule);
         }
     }
+
+    // --- GESTION DES ENTRÉES ---
 
     private bool EstToucheActionPressee()
     {
@@ -82,12 +134,136 @@ public class GameManagerUI : MonoBehaviour
 #endif
     }
 
+    private bool EstToucheEchapPressee()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.Escape);
+#endif
+    }
+
+    public void ConsommerToucheEchap()
+    {
+        vientDEtreOuvert = true; 
+    }
+
+    // --- DIFFICULTÉ
+
+    public void ChoisirDifficulteFacile()
+    {
+        multiplicateurDegats = 0.6f;
+        if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Facile";
+    }
+
+    public void ChoisirDifficulteNormal()
+    {
+        multiplicateurDegats = 1f;
+        if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Normal";
+    }
+
+    public void ChoisirDifficulteDifficile()
+    {
+        multiplicateurDegats = 1.5f;
+        if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Difficile";
+    }
+
+    private void AppliquerDifficulteAuxGobelins()
+    {
+        GoblinCourage[] gobelins = FindObjectsOfType<GoblinCourage>();
+        foreach (GoblinCourage gobelin in gobelins)
+        {
+            gobelin.degatsAttaque *= multiplicateurDegats;
+        }
+    }
+
+    // --- BOUCLE DE JEU ---
+
+    public void LancerPartie()
+    {
+        AppliquerDifficulteAuxGobelins();
+        menuAccueilOuvert = false;
+        if (panelAccueil) panelAccueil.SetActive(false);    
+
+        carteOuverte = true;
+        vientDEtreOuvert = true;
+        if (panelCarteIntro) panelCarteIntro.SetActive(true);
+    }
+
     public void FermerCarteIntro()
     {
         carteOuverte = false;
         if (panelCarteIntro) panelCarteIntro.SetActive(false);
-        Time.timeScale = 1f; // Reprise du jeu
+        if (hudJeu) hudJeu.SetActive(true);
+
+        tempsEcoule = 0f;
+        Time.timeScale = 1f;
+        AfficherCurseur(false);
     }
+
+    public void MettreEnPause()
+    {
+        estEnPause = true;
+        Time.timeScale = 0f;
+        if (panelPause) panelPause.SetActive(true);
+        AfficherCurseur(true);
+    }
+
+    public void ReprendrePartie()
+    {
+        estEnPause = false;
+        Time.timeScale = 1f;
+        if (panelPause) panelPause.SetActive(false);
+        AfficherCurseur(false);
+    }
+
+    public void DeclencherVictoire()
+    {
+        if (partieTerminee) return;
+
+        partieTerminee = true;
+        Time.timeScale = 0f;
+
+        if (hudJeu) hudJeu.SetActive(false);
+        if (panelPrompt) panelPrompt.SetActive(false);
+        if (panelVictoire) panelVictoire.SetActive(true);
+        if (textTempsFinal) textTempsFinal.text = "Temps final : " + FormaterTemps(tempsEcoule);
+
+        AfficherCurseur(true);
+    }
+
+    public void ContinuerExploration()
+    {
+        if (panelVictoire) panelVictoire.SetActive(false);
+        if (hudJeu) hudJeu.SetActive(true);
+
+        if (textChronoHUD)
+        {
+            if (textChronoHUD.transform.parent != null && textChronoHUD.transform.parent.gameObject != hudJeu)
+                textChronoHUD.transform.parent.gameObject.SetActive(false);
+            else
+                textChronoHUD.gameObject.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+        AfficherCurseur(false);
+    }
+
+    public void RecommencerPartie()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void QuitterJeu()
+    {
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+
+    // --- PANNEAUX NARRATIFS & HUD ---
 
     public void MettreAJourObjectif(string nouvelObjectif)
     {
@@ -103,15 +279,13 @@ public class GameManagerUI : MonoBehaviour
     public void AfficherIndice(string message)
     {
         if (panelIndice == null || textIndice == null) return;
-        
-        // 3. Formatage propre du message d'indice avec consigne jaune en bas
-        textIndice.text = message + "\n\n<color=#FFD700><size=20>[Appuyez sur E ou Échap pour fermer]</size></color>";
-        
+
+        textIndice.text = message + "\n\n<color=#FFD700><size=20>[Appuyez sur Échap pour fermer]</size></color>";
         panelIndice.SetActive(true);
         if (panelPrompt) panelPrompt.SetActive(false);
-        
+
         indiceOuvert = true;
-        vientDEtreOuvert = true; // Active le verrou d'anti-fermeture instantanée
+        vientDEtreOuvert = true;
     }
 
     public void FermerPanneauIndice()
@@ -122,6 +296,27 @@ public class GameManagerUI : MonoBehaviour
 
     public bool EstEnLectureUI()
     {
-        return carteOuverte || indiceOuvert;
+        bool victoireAffichee = panelVictoire != null && panelVictoire.activeSelf;
+        return menuAccueilOuvert || carteOuverte || indiceOuvert || estEnPause || victoireAffichee;
+    }
+
+    // --- UTILITAIRES ---
+
+    private void AfficherCurseur(bool visible)
+    {
+        Cursor.visible = visible;
+        Cursor.lockState = visible ? CursorLockMode.None : CursorLockMode.Locked;
+
+        if (scriptControleurJoueur != null)
+        {
+            scriptControleurJoueur.enabled = !visible;
+        }
+    }
+
+    private string FormaterTemps(float tempsEnSecondes)
+    {
+        int minutes = Mathf.FloorToInt(tempsEnSecondes / 60f);
+        int secondes = Mathf.FloorToInt(tempsEnSecondes % 60f);
+        return string.Format("{0:00}:{1:00}", minutes, secondes);
     }
 }

@@ -8,10 +8,10 @@ using UnityEngine.InputSystem;
 public class InteractionCoffre : MonoBehaviour
 {
     [Header("Validation d'obstacle")]
-    public Transform dernierRocherLac; // None pour la zone 2
+    public Transform[] rochersValidationLac; // vide pour la zone 2
     public float rayonValidationRocher = 5f;
     public float distanceDetectionZone = 15f;
-    public string objectifArriveeZone = ""; //"Objectif : Battre le grand gobelin pour accéder au coffre"
+    public string objectifArriveeZone = ""; //"Objectif : battre le grand gobelin pour accéder au coffre"
     public string messageObstacleManquant = "Il faut finir l'obstacle du lac pour pouvoir l'ouvrir !";
 
     private bool obstacleValide = false;
@@ -31,24 +31,23 @@ public class InteractionCoffre : MonoBehaviour
     public GameObject panelInteraction;
     public TextMeshProUGUI texteInteractionUI;
 
-    [Header("Interface Indice")]
-    public GameObject panelIndice;
-    public TextMeshProUGUI texteIndiceUI;
+    [Header("Contenu de l'indice")]
     [TextArea(3, 5)]
     public string contenuDeLIndice = "Cherche la clairière où veillent les trois gardiens de pierre.";
 
     [Header("Objectif HUD")]
     public TextMeshProUGUI texteObjectifHUD;
-    public string nouvelObjectif = "Objectif : Explorer la clairière des gardiens";
+    public string nouvelObjectif = "Objectif : explorer la clairière des gardiens";
 
     [Header("Progression")]
+    public bool estCoffreFinal = false; // à cocher uniquement sur le coffre de la fin du jeu
     public EnigmeStatuesManager enigmeStatuesManager;
     public bool estOuvert = false;
+
     private Animator animator;
     private Transform joueur;
-    
-    private bool panneauAffiche = false;
     private bool promptCoffreAffiche = false;
+    private bool enAttenteVictoire = false;
     private float progression = 0f;
 
     private void Start()
@@ -58,31 +57,31 @@ public class InteractionCoffre : MonoBehaviour
         if (objJoueur != null) joueur = objJoueur.transform;
 
         if (cercleChargement != null) cercleChargement.fillAmount = 0f;
-        if (panelIndice != null) panelIndice.SetActive(false);
         if (panelInteraction != null) panelInteraction.SetActive(false);
     }
 
     private void Update()
     {
-        // Validation du passage sur le dernier rocher du lac (Zone 3)
-        if (dernierRocherLac != null && !obstacleValide && joueur != null)
+        // on déclenche la victoire dès que le joueur ferme la lettre du coffre final
+        if (enAttenteVictoire && GameManagerUI.Instance != null && !GameManagerUI.Instance.EstEnLectureUI())
         {
-            if (Vector3.Distance(joueur.position, dernierRocherLac.position) <= rayonValidationRocher)
-            {
-                obstacleValide = true;
-            }
+            enAttenteVictoire = false;
+            GameManagerUI.Instance.DeclencherVictoire();
+            return;
         }
 
-        if (panneauAffiche)
+        // validation du passage sur l'un des derniers rochers du lac (Zone 3)
+        bool aUnObstacle = rochersValidationLac != null && rochersValidationLac.Length > 0;
+        if (aUnObstacle && !obstacleValide && joueur != null)
         {
-            if (ToucheFermeturePressee())
+            foreach (Transform rocher in rochersValidationLac)
             {
-                panelIndice.SetActive(false);
-                panneauAffiche = false;
-                if (texteObjectifHUD != null) texteObjectifHUD.text = nouvelObjectif;
-                if (enigmeStatuesManager != null) enigmeStatuesManager.enigmeDebloquee = true;
+                if (rocher != null && Vector3.Distance(joueur.position, rocher.position) <= rayonValidationRocher)
+                {
+                    obstacleValide = true;
+                    break;
+                }
             }
-            return;
         }
 
         if (estOuvert || joueur == null)
@@ -95,10 +94,10 @@ public class InteractionCoffre : MonoBehaviour
             return;
         }
 
-        // on calcule de la distance euclidienne entre le joueur et le coffre
+        // on calcul de la distance euclidienne entre le joueur et le coffre
         float distance = Vector3.Distance(transform.position, joueur.position);
 
-        // mise à jour de l'objectif HUD à l'arrivée dans la zone tant que le coffre est gardé
+        // on met à jour de l'objectif HUD à l'arrivée dans la zone tant que le coffre est gardé
         if (estVerrouille && !objectifZoneAffiche && !string.IsNullOrEmpty(objectifArriveeZone))
         {
             if (distance <= distanceDetectionZone)
@@ -108,7 +107,7 @@ public class InteractionCoffre : MonoBehaviour
             }
         }
 
-        // Blocage tant que le ou les gobelins gardent le coffre
+        // blocage tant que le ou les gobelins gardent le coffre
         if (estVerrouille)
         {
             if (promptCoffreAffiche)
@@ -119,11 +118,11 @@ public class InteractionCoffre : MonoBehaviour
             return;
         }
 
-        bool blocageObstacle = dernierRocherLac != null && !obstacleValide; // obstacle non validé !
+        bool blocageObstacle = aUnObstacle && !obstacleValide;
 
         if (distance <= distanceInteraction)
         {
-            // Gobelin battu mais obstacle du lac non validé
+            // gobelin battu mais obstacle du lac non validé
             if (blocageObstacle)
             {
                 if (panelInteraction != null)
@@ -135,7 +134,7 @@ public class InteractionCoffre : MonoBehaviour
                 return;
             }
 
-            // Coffre prêt à être ouvert
+            // coffre prêt à être ouvert
             if (panelInteraction != null && !promptCoffreAffiche)
             {
                 if (texteInteractionUI != null) texteInteractionUI.text = "Maintenir [E] pour ouvrir le coffre";
@@ -180,15 +179,6 @@ public class InteractionCoffre : MonoBehaviour
 #endif
     }
 
-    private bool ToucheFermeturePressee()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Keyboard.current != null && (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.eKey.wasPressedThisFrame);
-#else
-        return Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.E);
-#endif
-    }
-
     private void OuvrirCoffre()
     {
         estOuvert = true;
@@ -196,17 +186,16 @@ public class InteractionCoffre : MonoBehaviour
         if (panelInteraction != null) panelInteraction.SetActive(false);
         promptCoffreAffiche = false;
 
-        if (animator != null) animator.SetTrigger("open"); 
+        if (animator != null) animator.SetTrigger("open");
         if (sourceAudio != null && sonOuverture != null) sourceAudio.PlayOneShot(sonOuverture);
 
-        if (panelIndice != null)
+        if (enigmeStatuesManager != null) enigmeStatuesManager.enigmeDebloquee = true;
+
+        if (GameManagerUI.Instance != null)
         {
-            if (texteIndiceUI != null)
-            {
-                texteIndiceUI.text = contenuDeLIndice + "\n\n<size=80%>[Appuyez sur E ou Échap pour fermer]</size>";
-            }
-            panelIndice.SetActive(true);
-            panneauAffiche = true;
+            GameManagerUI.Instance.AfficherIndice(contenuDeLIndice);
+            GameManagerUI.Instance.MettreAJourObjectif(nouvelObjectif);
+            if (estCoffreFinal) enAttenteVictoire = true;
         }
     }
 }

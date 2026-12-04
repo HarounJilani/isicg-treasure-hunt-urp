@@ -9,7 +9,7 @@ public class EnigmeStatuesManager : MonoBehaviour
     public List<string> ordreAttendu = new List<string> { "Hibou", "Loup", "Lion" };
     public bool enigmeDebloquee = false;
 
-    [Header("Statues et Battants de la Porte")]
+    [Header("Statues et battants de la porte")]
     public List<StatueInteractable> toutesLesStatues;
     public Transform battantGauche;
     public Transform battantDroit;

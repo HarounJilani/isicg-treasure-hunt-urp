@@ -42,13 +42,13 @@ public class RocherInstable : MonoBehaviour
             tempsEcoule += 0.15f;
         }
 
-        // Disparition complète
+        // disparition complete
         meshRenderer.enabled = false;
         foreach (Collider col in colliders) col.enabled = false;
 
         yield return new WaitForSeconds(delaiAvantReapparition);
 
-        // Réapparition
+        // reapparition
         meshRenderer.enabled = true;
         foreach (Collider col in colliders) col.enabled = true;
         enCours = false;

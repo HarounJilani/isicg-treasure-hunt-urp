@@ -17,7 +17,7 @@ public class TransitionNuitZone3 : MonoBehaviour
     public Light lumiereDirectionnelle;    
     public Light[] lumieresLanternes;      
 
-    [Header("Réglages Nuit")]
+    [Header("Réglages nuit")]
     public Color couleurLune = new Color(0.25f, 0.35f, 0.65f);
     public float intensiteLune = 0.2f;
     public float intensiteAmbianteNuit = 0.2f;
@@ -67,7 +67,7 @@ public class TransitionNuitZone3 : MonoBehaviour
 
     private void Update()
     {
-        // 1. Passage en nuit à l'entrée de la Zone 3
+        // 1: passage en nuit à l'entrée de la Zone 3
         if (!transitionLancee && joueur != null && centreZone3 != null)
         {
             if (Vector3.Distance(joueur.position, centreZone3.position) <= rayonDeclenchement)
@@ -77,7 +77,7 @@ public class TransitionNuitZone3 : MonoBehaviour
             }
         }
 
-        // 2. Retour au jour quelques secondes après l'ouverture du coffre final
+        // 2: retour au jour quelques secondes après l'ouverture du coffre final
         if (transitionLancee && !leverSoleilLance && coffreFinal != null && coffreFinal.estOuvert)
         {
             leverSoleilLance = true;
@@ -95,7 +95,6 @@ public class TransitionNuitZone3 : MonoBehaviour
         float temps = 0f;
         while (temps < dureeTransition)
         {
-            // Arrête la transition nuit si le joueur ouvre le coffre très vite
             if (leverSoleilLance) yield break;
 
             temps += Time.deltaTime;

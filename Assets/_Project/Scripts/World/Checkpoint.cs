@@ -19,7 +19,7 @@ public class Checkpoint : MonoBehaviour
                 if (soignerJoueur)
                 {
                     sante.hpActuels = sante.hpMax;
-                    sante.SubirDegats(0f); // Rafraîchit la barre de vie
+                    sante.SubirDegats(0f);
                 }
 
                 dejaActive = true;

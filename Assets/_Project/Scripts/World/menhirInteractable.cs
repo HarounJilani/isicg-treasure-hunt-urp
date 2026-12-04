@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class MenhirInteractable : MonoBehaviour
 {
-    [Header("Références de la Zone 1")]
+    [Header("Réferences de la zone 1")]
     public GameObject pontRunique;
     public GameObject murMagique;
 

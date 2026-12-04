@@ -209,4 +209,16 @@ public class GoblinCourage : MonoBehaviour
             agent.SetDestination(pointDeFuite.position);
         }
     }
+
+    public void AppliquerDifficulte(float multDegats, float multVitesse, float multCooldown)
+    {
+        degatsAttaque *= multDegats;
+        delaiEntreAttaques *= multCooldown;
+
+        if (agent == null) agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.speed *= multVitesse;
+        }
+    }
 }

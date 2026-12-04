@@ -16,8 +16,8 @@ public class InteractionCoffre : MonoBehaviour
 
     [Header("Paramètres d'interaction")]
     public float distanceInteraction = 3f;
-    public float tempsPourOuvrir = 1.5f; // Temps de maintien nécessaire en secondes
-    public bool estVerrouille = true;    // Géré par le GoblinGroupeManager
+    public float tempsPourOuvrir = 1.5f; // le temps de maintien necessaire en secondes
+    public bool estVerrouille = true;    // c'est géré par le GoblinGroupeManager
 
     [Header("Composants UI et Audio")]
     public Image cercleChargement;
@@ -36,7 +36,7 @@ public class InteractionCoffre : MonoBehaviour
     public string nouvelObjectif = "Objectif : explorer la clairière des gardiens";
 
     [Header("Progression")]
-    public bool estCoffreFinal = false; // à cocher uniquement sur le coffre de la fin du jeu
+    public bool estCoffreFinal = false; // c'est cocher uniquement sur le coffre de la fin du jeu
     public EnigmeStatuesManager enigmeStatuesManager;
     public bool estOuvert = false;
 
@@ -66,7 +66,7 @@ public class InteractionCoffre : MonoBehaviour
             return;
         }
 
-        // validation du passage sur l'un des derniers rochers du lac (Zone 3)
+        // validation du passage sur l'un des derniers rochers du lac (zone 3)
         bool aUnObstacle = rochersValidationLac != null && rochersValidationLac.Length > 0;
         if (aUnObstacle && !obstacleValide && joueur != null)
         {
@@ -120,7 +120,7 @@ public class InteractionCoffre : MonoBehaviour
                 return;
             }
 
-            // coffre prêt à être ouvert
+            // coffre pret à etre ouvert
             if (panelInteraction != null && !promptCoffreAffiche)
             {
                 if (texteInteractionUI != null) texteInteractionUI.text = "Maintenir [E] pour ouvrir le coffre";

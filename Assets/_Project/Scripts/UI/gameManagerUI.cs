@@ -10,12 +10,12 @@ public class GameManagerUI : MonoBehaviour
     public static GameManagerUI Instance { get; private set; }
 
     [Header("Joueur & Caméra")]
-    public MonoBehaviour scriptControleurJoueur; // Glisse ThirdPersonController ici
+    public MonoBehaviour scriptControleurJoueur;
     [Header("Boucle de Jeu")]
     public GameObject panelAccueil;
     public GameObject panelPause;
     public GameObject panelVictoire;
-    public GameObject hudJeu; // Conteneur de la barre de vie, objectifs et chrono
+    public GameObject hudJeu; // conteneur de la barre de vie, objectifs et chrono
     public GameObject panelControles;
 
     [Header("Chronomètre & Difficulté")]
@@ -36,7 +36,7 @@ public class GameManagerUI : MonoBehaviour
     public AudioSource sourceAudio;
     public AudioClip sonVictoire;
 
-    // États de l'interface et de la partie
+    // états de l'interface
     private bool menuAccueilOuvert = true;
     private bool carteOuverte = false;
     private bool indiceOuvert = false;
@@ -44,9 +44,10 @@ public class GameManagerUI : MonoBehaviour
     private bool partieTerminee = false;
     private bool vientDEtreOuvert = false;
 
-    // Données de partie
     private float tempsEcoule = 0f;
-    private float multiplicateurDegats = 1f; // 0.6 = Facile, 1.0 = Normal, 1.5 = Difficile
+    private float multiplicateurDegats = 1f;          // 0.6 = Facile, 1.0 = Normal, 1.5 = Difficile
+    private float multiplicateurVitesse = 1f;         // 1.0 = Facile, 1.15 = Normal, 1.3 = Difficile
+    private float multiplicateurCooldownAttaque = 1f; // 1.0 = Facile, 0.85 = Normal, 0.7 = Difficile
 
     [HideInInspector] public bool estLettreFinale = false;
 
@@ -60,7 +61,6 @@ public class GameManagerUI : MonoBehaviour
     {
         if (sourceAudio == null) sourceAudio = GetComponent<AudioSource>();
         
-        // État initial : seul le menu d'accueil est affiché
         if (panelAccueil) panelAccueil.SetActive(true);
         if (panelCarteIntro) panelCarteIntro.SetActive(false);
         if (panelPause) panelPause.SetActive(false);
@@ -74,7 +74,7 @@ public class GameManagerUI : MonoBehaviour
             textCarteIntro.text =
                 "<b><size=32>CARTE DE L'ARRIÈRE-GRAND-PÈRE</size></b>\n\n" +
                 "« Ceux qui cherchent les gemmes devront suivre les indices que la forêt leur donnera. »\n\n" +
-                "<color=#FFD700><size=22>[Appuyez sur Échap pour commencer]</size></color>";
+                "<color=#FFD700>Appuyez sur échap pour commencer</color>";
         }
 
         MettreAJourObjectif("Objectif : suivez le sentier à travers la forêt.");
@@ -92,7 +92,7 @@ public class GameManagerUI : MonoBehaviour
             return;
         }
 
-        // 1 : Gestion des panneaux narratifs (prioritaires sur la pause)
+        // 1 : gestion des panneaux narratifs
         if (carteOuverte && EstToucheEchapPressee())
         {
             FermerCarteIntro();
@@ -111,7 +111,7 @@ public class GameManagerUI : MonoBehaviour
             return;
         }
         
-        // 2 : Gestion de la pause 
+        // 2 : la gestion de la pause 
         bool victoireAffichee = panelVictoire != null && panelVictoire.activeSelf;
         if (!menuAccueilOuvert && !victoireAffichee && EstToucheEchapPressee())
         {
@@ -119,7 +119,7 @@ public class GameManagerUI : MonoBehaviour
             else MettreEnPause();
         }
 
-        // 3 : Mise à jour du chronomètre (uniquement quand le jeu tourne)
+        // 3 : la mise à jour du chronometre uniquement quand le jeu tourne
         if (!EstEnLectureUI() && !partieTerminee)
         {
             tempsEcoule += Time.deltaTime;
@@ -127,7 +127,7 @@ public class GameManagerUI : MonoBehaviour
         }
     }
 
-    // --- GESTION DES ENTRÉES ---
+    // --- GESTION DES ENTREES -----
 
     private bool EstToucheActionPressee()
     {
@@ -154,23 +154,29 @@ public class GameManagerUI : MonoBehaviour
         vientDEtreOuvert = true; 
     }
 
-    // --- DIFFICULTÉ
+    // --- DIFFICULT ----
 
     public void ChoisirDifficulteFacile()
     {
         multiplicateurDegats = 0.6f;
+        multiplicateurVitesse = 1f;
+        multiplicateurCooldownAttaque = 1f;
         if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Facile";
     }
 
     public void ChoisirDifficulteNormal()
     {
         multiplicateurDegats = 1f;
+        multiplicateurVitesse = 1.15f;
+        multiplicateurCooldownAttaque = 0.85f;
         if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Normal";
     }
 
     public void ChoisirDifficulteDifficile()
     {
         multiplicateurDegats = 1.5f;
+        multiplicateurVitesse = 1.3f;
+        multiplicateurCooldownAttaque = 0.7f;
         if (textDifficulteActuelle) textDifficulteActuelle.text = "Difficulté : Difficile";
     }
 
@@ -179,11 +185,11 @@ public class GameManagerUI : MonoBehaviour
         GoblinCourage[] gobelins = FindObjectsOfType<GoblinCourage>();
         foreach (GoblinCourage gobelin in gobelins)
         {
-            gobelin.degatsAttaque *= multiplicateurDegats;
+            gobelin.AppliquerDifficulte(multiplicateurDegats, multiplicateurVitesse, multiplicateurCooldownAttaque);
         }
     }
 
-    // --- BOUCLE DE JEU ---
+    // --- BOUCLE DE JEU --
 
     public void LancerPartie()
     {
@@ -291,7 +297,7 @@ public class GameManagerUI : MonoBehaviour
     {
         if (panelIndice == null || textIndice == null) return;
 
-        textIndice.text = message + "\n\n<color=#FFD700><size=20>[Appuyez sur Échap pour fermer]</size></color>";
+        textIndice.text = message + "\n\n<color=#FFD700>Appuyez sur échap pour fermer</color>";
         panelIndice.SetActive(true);
         if (panelPrompt) panelPrompt.SetActive(false);
 

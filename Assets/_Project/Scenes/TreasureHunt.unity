@@ -620,7 +620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3504332623544533954, guid: cf4abbd21f0fd004992bee2ee9750685, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 886.2227
+      value: 885.8927
       objectReference: {fileID: 0}
     - target: {fileID: 3504332623544533954, guid: cf4abbd21f0fd004992bee2ee9750685, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3153,7 +3153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &271328252
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3171,7 +3171,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 40}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 500, y: 90}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &271328253
@@ -3187,7 +3187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.78431374}
+  m_Color: {r: 0.078431375, g: 0.078431375, b: 0.078431375, a: 0.9411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4455,7 +4455,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8919147217897545128, guid: d4f615260638f544eb014805f4895e3b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 886.2227
+      value: 885.8927
       objectReference: {fileID: 0}
     - target: {fileID: 8919147217897545128, guid: d4f615260638f544eb014805f4895e3b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4488,7 +4488,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8919147217897544791, guid: d4f615260638f544eb014805f4895e3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 812827896}
   m_SourcePrefab: {fileID: 100100000, guid: d4f615260638f544eb014805f4895e3b, type: 3}
 --- !u!1001 &362793067
 PrefabInstance:
@@ -5881,8 +5884,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 800, y: 400}
+  m_AnchoredPosition: {x: -38, y: 279}
+  m_SizeDelta: {x: 680, y: 230}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &461533689
 MonoBehaviour:
@@ -5897,7 +5900,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22352943, g: 0.22352943, b: 0.22352943, a: 0.78431374}
+  m_Color: {r: 0.078431375, g: 0.078431375, b: 0.078431375, a: 0.9411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6380,7 +6383,7 @@ MonoBehaviour:
   panelInteraction: {fileID: 271328251}
   texteInteractionUI: {fileID: 2101075811}
   contenuDeLIndice: "Cherche la clairi\xE8re o\xF9 veillent les trois gardiens de pierre."
-  nouvelObjectif: "Objectif : Explorer la clairi\xE8re des gardiens"
+  nouvelObjectif: "Objectif : explorer la clairi\xE8re des gardiens"
   estCoffreFinal: 0
   enigmeStatuesManager: {fileID: 751300313}
   estOuvert: 0
@@ -7318,7 +7321,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &608180710
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7620,7 +7623,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 0863a22e913f8bd4e9d600dcc0644ff8, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.3
+  m_Volume: 0.26
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -9037,7 +9040,7 @@ MonoBehaviour:
   coffreADeverrouiller: {fileID: 1940895065}
   degatsAttaque: 20
   distanceAttaque: 3
-  delaiEntreAttaques: 2
+  delaiEntreAttaques: 1.7
   sourceAudio: {fileID: 795795880}
   sonAttaque: {fileID: 8300000, guid: 62fbafeac5c283c4fb090313c51cec30, type: 3}
 --- !u!195 &795795876
@@ -9121,7 +9124,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -9411,6 +9414,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 804338828}
   m_CullTransparentMesh: 1
+--- !u!1 &812827891 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8919147217897544791, guid: d4f615260638f544eb014805f4895e3b, type: 3}
+  m_PrefabInstance: {fileID: 362713916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &812827896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812827891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8b87d409c70e0746a6eb64f89bbb00d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraZoom
+  minDistance: 5
+  maxDistance: 10
+  zoomSpeed: 2
+  smoothSpeed: 10
 --- !u!1001 &819395834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9433,7 +9457,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4024212255931166792, guid: b1e3b4a9e5839f8498f35715175e055d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 887.33
+      value: 887
       objectReference: {fileID: 0}
     - target: {fileID: 4024212255931166792, guid: b1e3b4a9e5839f8498f35715175e055d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9473,11 +9497,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4364849047345605369, guid: b1e3b4a9e5839f8498f35715175e055d, type: 3}
       propertyPath: MoveSpeed
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4364849047345605369, guid: b1e3b4a9e5839f8498f35715175e055d, type: 3}
       propertyPath: SprintSpeed
-      value: 30
+      value: 8.5
       objectReference: {fileID: 0}
     - target: {fileID: 4364849047345605369, guid: b1e3b4a9e5839f8498f35715175e055d, type: 3}
       propertyPath: GroundedOffset
@@ -10128,7 +10152,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 5, y: 56}
+  m_AnchoredPosition: {x: 5, y: 81}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &959722483
@@ -12857,7 +12881,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 235, y: 56}
+  m_AnchoredPosition: {x: 235, y: 81}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1198242336
@@ -14745,7 +14769,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 800, y: 350}
+  m_SizeDelta: {x: 700, y: 420}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1368595812
 MonoBehaviour:
@@ -14760,7 +14784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.78431374}
+  m_Color: {r: 0.078431375, g: 0.078431375, b: 0.078431375, a: 0.9411765}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -15101,7 +15125,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Difficlle
+  m_text: Difficile
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -15682,7 +15706,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -15930,7 +15954,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -16105,7 +16129,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -17503,7 +17527,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.33
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -17875,7 +17899,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -229, y: 56}
+  m_AnchoredPosition: {x: -229, y: 81}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1588386686
@@ -18209,7 +18233,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -20541,8 +20565,8 @@ MonoBehaviour:
   murMagique: {fileID: 1213229658}
   sourceAudio: {fileID: 1786545973}
   sonActivationPont: {fileID: 8300000, guid: ef0eb366c6ba32149acc19e83fe84afe, type: 3}
-  messageObstacle: "Les eaux de cette rivi\xE8re sont glac\xE9es et maudites : nul ne peut les traverser \xE0 la nage.\n\nLa rune s'\xE9veille au contact de votre sang elfique. La barri\xE8re se dissipe et un pont \xE9merge sur les flots."
-  prochainObjectif: 'Objectif : Traversez le pont runique et explorez l''autre rive.'
+  messageObstacle: "L'eau de cette rivi\xE8re est maudite et impossible \xE0 traverser. La rune r\xE9agit \xE0 votre sang elfique et fait \xE9merger un pont. Appuyez sur [F] pour lancer un sort."
+  prochainObjectif: 'Objectif : traversez le pont runique et explorez l''autre rive.'
 --- !u!82 &1786545973
 AudioSource:
   m_ObjectHideFlags: 0
@@ -20556,7 +20580,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_Volume: 0.15
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -23325,7 +23349,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 0.5
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -24123,7 +24147,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "CONTR\xD4LES :\nZQSD : se d\xE9placer\nEspace : sauter\nF  : attaquer\nE : examiner / interagir\n\xC9chap : pause"
+  m_text: "CONTR\xD4LES :\nZQSD : se d\xE9placer\nEspace : sauter\nF  : attaquer\nE : examiner / interagir\nMolette : zoomer / d\xE9zoomer\n\xC9chap : pause"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -24624,7 +24648,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 12, y: 321}
+  m_AnchoredPosition: {x: 6, y: 318}
   m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2123848577
@@ -24647,7 +24671,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Treasure Hunt  '
+  m_text: "L'h\xE9ritage perdu"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -24713,7 +24737,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -185.14935, y: 0, z: -178.4104, w: -35.941284}
+  m_margin: {x: -221.26123, y: 0, z: -196.03442, w: -28.02185}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

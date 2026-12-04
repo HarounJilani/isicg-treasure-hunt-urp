@@ -61,7 +61,6 @@ public class SanteJoueur : MonoBehaviour
     {
         if (pointRespawn != null)
         {
-            // Désactivation temporaire du CharacterController obligatoire pour téléporter
             if (controller != null) controller.enabled = false;
             transform.position = pointRespawn.position;
             if (controller != null) controller.enabled = true;
@@ -71,7 +70,6 @@ public class SanteJoueur : MonoBehaviour
         }
         else
         {
-            // Recharge la scène depuis le début si aucun point de respawn n'est assigné
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }

@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class AlignerSurTerrain : MonoBehaviour
 {
-    public float decalageY = -0.3f; // Enfonce légèrement les poteaux dans le sol pour éviter les jours dans les pentes
+    public float decalageY = -0.3f;
 
-    [ContextMenu("Plaquer les enfants sur le terrain")]
     void PlaquerAuSol()
     {
         Terrain terrain = Terrain.activeTerrain;

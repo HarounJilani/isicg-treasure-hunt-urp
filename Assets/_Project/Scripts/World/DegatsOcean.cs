@@ -3,11 +3,11 @@ using UnityEngine;
 public class DegatsOcean : MonoBehaviour
 {
     public float degatsParSeconde = 50f;
-    public bool desactiverDegats = false; // passe à true sur le lac
+    public bool desactiverDegats = false; // on la passe à true sur le lac (zone 3)
 
     private void OnTriggerStay(Collider other)
     {
-        if (desactiverDegats) return; // Coupe complètement DegatsOcean si on est sur le lac
+        if (desactiverDegats) return; // on coupe complètement DegatsOcean si on est sur le lac
 
         if (other.CompareTag("Player"))
         {

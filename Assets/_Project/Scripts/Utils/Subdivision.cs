@@ -6,7 +6,6 @@ public class WaterMeshSubdivider : MonoBehaviour
 {
     [Range(10, 200)]
     public int resolution = 100;
-
     private int lastResolution = -1;
 
     void OnEnable() => GenerateGrid();
@@ -31,7 +30,6 @@ public class WaterMeshSubdivider : MonoBehaviour
         Vector2[] uvs = new Vector2[vertCount];
         int[] triangles = new int[resolution * resolution * 6];
 
-        // Le Plane standard d'Unity fait 10m x 10m (-5 à +5)
         float size = 10f;
         float halfSize = size * 0.5f;
 

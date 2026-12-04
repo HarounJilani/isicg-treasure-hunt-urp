@@ -3,20 +3,18 @@ using UnityEngine;
 public class GoblinGroupeManager : MonoBehaviour
 {
     [Header("Paramètres du Groupe")]
-    public GoblinCourage[] gobelins;      // Les 4 gobelins de la zone
-    public int seuilFuiteTotale = 2;      // Nombre de gobelins à effrayer pour déclencher la panique
+    public GoblinCourage[] gobelins;      // les 4 gobelins de la zone
+    public int seuilFuiteTotale = 2;      // le nombre de gobelins à effrayer pour déclencher la panique
 
     [Header("Récompense")]
-    public GameObject coffreTresor;       // Le coffre à débloquer
+    public GameObject coffreTresor;       // le coffre à débloquer
 
     private bool paniqueGeneraleDeclenchee = false;
 
     private void Update()
     {
-        // Ne s'exécute plus si la panique a déjà eu lieu
         if (paniqueGeneraleDeclenchee) return;
 
-        // Compte combien de gobelins sont actuellement en fuite
         int gobelinsEnFuite = 0;
         foreach (GoblinCourage gob in gobelins)
         {
@@ -26,7 +24,7 @@ public class GoblinGroupeManager : MonoBehaviour
             }
         }
 
-        // Si le quota est atteint, on déclenche la panique pour les autres
+        // si le nombre est atteint, on déclenche la panique pour les autres
         if (gobelinsEnFuite >= seuilFuiteTotale)
         {
             DeclencherPaniqueGenerale();
@@ -37,7 +35,7 @@ public class GoblinGroupeManager : MonoBehaviour
     {
         paniqueGeneraleDeclenchee = true;
 
-        // Force la fuite des gobelins qui ont encore du courage
+        // on force la fuite des gobelins qui ont encore du courage
         foreach (GoblinCourage gob in gobelins)
         {
             if (gob != null && gob.courage > 0f)

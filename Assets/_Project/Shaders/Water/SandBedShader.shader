@@ -2,13 +2,11 @@ Shader "Custom/SandBedShader"
 {
     Properties
     {
-        [Header(1. Couleur et Texture du Sable)]
-        [MainColor] _BaseColor("Sand Color (Jaune Sable)", Color) = (0.92, 0.82, 0.60, 1.0)
-        _DarkSandColor("Wet Sand Color (Ocre Ombre)", Color) = (0.70, 0.58, 0.40, 1.0)
-        [MainTexture] _BaseMap("Sand Texture (Optionnel)", 2D) = "white" {}
-        _WorldScale("Texture Tiling ( Taille en metres )", Range(0.05, 2.0)) = 0.25
+        [MainColor] _BaseColor("Sand Color", Color) = (0.92, 0.82, 0.60, 1.0)
+        _DarkSandColor("Wet Sand Color", Color) = (0.70, 0.58, 0.40, 1.0)
+        [MainTexture] _BaseMap("Sand Texture", 2D) = "white" {}
+        _WorldScale("Texture Tiling", Range(0.05, 2.0)) = 0.25
 
-        [Header(2. Caustiques Lumineuses Sous Marines)]
         _CausticsColor("Caustics Color", Color) = (0.65, 0.92, 1.0, 1.0)
         _CausticsIntensity("Caustics Intensity", Range(0.0, 1.0)) = 0.25
         _CausticsScale("Caustics Scale", Range(0.1, 3.0)) = 0.8
@@ -24,7 +22,6 @@ Shader "Custom/SandBedShader"
             "RenderPipeline" = "UniversalPipeline" 
         }
 
-        // PASSE 1 : Rendu couleur dans _CameraOpaqueTexture
         Pass
         {
             Name "ForwardLit"
@@ -110,7 +107,6 @@ Shader "Custom/SandBedShader"
             ENDHLSL
         }
 
-        // PASSE 2 : DepthOnly
         Pass
         {
             Name "DepthOnly"
@@ -138,7 +134,6 @@ Shader "Custom/SandBedShader"
             ENDHLSL
         }
 
-        // PASSE 3 : DepthNormals (Indispensable dans Unity 6 URP avec Global Volume / SSAO)
         Pass
         {
             Name "DepthNormals"

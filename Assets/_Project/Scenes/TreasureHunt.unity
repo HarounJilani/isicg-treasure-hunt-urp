@@ -654,6 +654,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainCamera Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 3504332623544533959, guid: cf4abbd21f0fd004992bee2ee9750685, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3686113682973761757, guid: cf4abbd21f0fd004992bee2ee9750685, type: 3}
       propertyPath: m_RenderPostProcessing
       value: 1
@@ -8458,7 +8462,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 348.1, y: 11.8, z: 640.7}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.7747972, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}

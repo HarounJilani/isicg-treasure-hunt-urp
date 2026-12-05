@@ -19,8 +19,6 @@ Shader "Custom/OceanShader"
         _SpecularStrength("Sun Specular Intensity", Range(0.0, 3.0)) = 1.1
         _FresnelPower("Fresnel Power", Range(1.0, 10.0)) = 4.0
 
-        _FoamColor("Foam Color", Color) = (0.95, 0.98, 1.0, 1.0)
-        _FoamDistance("Shore Foam Width (m)", Range(0.01, 2.0)) = 0.45
     }
 
     SubShader
@@ -78,8 +76,6 @@ Shader "Custom/OceanShader"
                 float  _Smoothness;
                 float  _SpecularStrength;
                 float  _FresnelPower;
-                half4  _FoamColor;
-                float  _FoamDistance;
             CBUFFER_END
 
             void AccumulateGerstnerWave(
@@ -230,13 +226,7 @@ Shader "Custom/OceanShader"
 
                 half3 surfaceColor = lerp(underwaterColor, skyColor, saturate(fresnel * 0.70)) + sunSpecular;
 
-                float shoreMask = saturate(1.0 - (waterDepth / max(0.001, _FoamDistance)));
-                float foamBands = sin(waterDepth * 20.0 - _Time.y * 3.5) * 0.5 + 0.5;
-                float foamFactor = smoothstep(0.40, 0.75, shoreMask * foamBands + pow(shoreMask, 3.0));
-
-                half3 finalRGB = lerp(surfaceColor, _FoamColor.rgb, foamFactor);
-                finalRGB = MixFog(finalRGB, IN.fogFactor);
-
+                half3 finalRGB = MixFog(surfaceColor, IN.fogFactor);
                 return half4(finalRGB, 1.0);
             }
             ENDHLSL
